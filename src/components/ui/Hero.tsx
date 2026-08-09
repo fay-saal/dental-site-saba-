@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 import { CheckCircle2, ChevronRight, Star } from "lucide-react";
@@ -9,15 +9,15 @@ import { CheckCircle2, ChevronRight, Star } from "lucide-react";
 const StaggeredText = ({ text, className = "" }: { text: string, className?: string }) => {
   const words = text.split(" ");
   
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: { staggerChildren: 0.12, delayChildren: 0.1 },
     },
   };
-  
-  const child = {
+
+  const child: Variants = {
     hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
     visible: {
       opacity: 1,
